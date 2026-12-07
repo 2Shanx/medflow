@@ -2,7 +2,6 @@ name: Build MedFlow Android APK
 
 on:
   push:
-    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -28,14 +27,16 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Wire Native Material You Widgets (Question + Heatmap)
+      - name: Wire App Launcher Icon & Native Widgets
         run: |
           cd medflow-capacitor-android
           mkdir -p android/app/src/main/java/com/medflow/flashcards
           mkdir -p android/app/src/main/res/drawable android/app/src/main/res/layout android/app/src/main/res/xml
+          rm -f android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml
           cp android-widget/res/drawable/*.xml android/app/src/main/res/drawable/
           cp android-widget/res/layout/*.xml android/app/src/main/res/layout/
           cp android-widget/res/xml/*.xml android/app/src/main/res/xml/
+          cp -r android-widget/res/mipmap-* android/app/src/main/res/
 
           cat << 'EOF' > android/app/src/main/java/com/medflow/flashcards/MedFlowQuestionWidgetProvider.java
           package com.medflow.flashcards;
@@ -228,4 +229,3 @@ jobs:
         with:
           name: MedFlow-Android-APK
           path: medflow-capacitor-android/android/app/build/outputs/apk/debug/app-debug.apk
-          
